@@ -1,0 +1,159 @@
+.outline { animation: clarify .8s ease-out backwards; animation-delay: calc(var(--i) * 55ms); }
+@keyframes clarify {
+  from { opacity: 0; filter: blur(12px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@property --sequence {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.window-stack {
+  z-index: 2;
+  animation: sequence 2s linear infinite;
+}
+.window {
+  opacity: clamp(0, calc((var(--sequence) - var(--i) * .09 - .02) * 1000), 1);
+}
+@keyframes sequence {
+  0% { --sequence: 0; }
+  84% { --sequence: 1; }
+  85%, 100% { --sequence: 0; }
+}
+
+.track { animation: marquee var(--speed, 10s) linear infinite; }
+.track--reverse { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.binary-row:nth-child(5n + 1) { --row-phase: -.25s; }
+.binary-row:nth-child(5n + 2) { --row-phase: -.53s; }
+.binary-row:nth-child(5n + 3) { --row-phase: -.8s; }
+.binary-row:nth-child(5n + 4) { --row-phase: -1.14s; }
+.binary-row:nth-child(5n) { --row-phase: -1.46s; }
+.bit {
+  animation: glimmer var(--period) ease-in-out infinite alternate;
+  animation-delay: calc(var(--phase) + var(--row-phase));
+}
+@keyframes glimmer {
+  0%, 19% { opacity: .31; }
+  41% { opacity: .67; }
+  63%, 76% { opacity: 1; }
+  100% { opacity: .52; }
+}
+
+.loading-sequence {
+  --last-drop: 12.68s;
+  --last-flight: 0.79s;
+  --finish: calc(var(--last-drop) + var(--last-flight));
+}
+.duck {
+  z-index: var(--depth);
+  animation: fall var(--flight) var(--pace) var(--drop) both;
+}
+@keyframes fall {
+  0% {
+    transform: translate(calc(var(--drift) * var(--u)), calc(-1 * var(--entry) * var(--u))) rotate(var(--tilt));
+  }
+  65% {
+    transform: translateX(calc(var(--impact) * var(--u))) rotate(calc(-.19 * var(--tilt)));
+    animation-timing-function: cubic-bezier(.12, .62, .42, 1);
+  }
+  76% {
+    transform: translate(calc((var(--impact) + var(--skid)) * .45 * var(--u)), calc(-1 * var(--bounce) * var(--u))) rotate(var(--twist));
+    animation-timing-function: cubic-bezier(.52, .03, .88, .61);
+  }
+  88% {
+    transform: translateX(calc(var(--skid) * var(--u))) rotate(calc(.54 * var(--twist)));
+    animation-timing-function: cubic-bezier(.17, .72, .44, 1);
+  }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+.loader-dot { animation: scan calc(var(--finish) / 14) ease-in-out 14 alternate both; }
+@keyframes scan {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(var(--travel) * var(--u))); }
+}
+.loading { animation: hide-label var(--finish) step-end both; }
+.done { animation: show-label var(--finish) step-end both; }
+@keyframes hide-label { from { opacity: 1; } to { opacity: 0; } }
+@keyframes show-label { from { opacity: 0; } to { opacity: 1; } }
+
+.identity-line { animation: wave 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * .16s); }
+@keyframes wave {
+  0%, 19%, 100% { opacity: 1; }
+  8% { opacity: .33; }
+}
+
+.squares { animation: sequence 2.8s linear infinite; }
+.clone { animation: sequence 5.3s linear infinite; }
+.square {
+  opacity: clamp(0, calc((var(--sequence) - var(--i) * .085 - .01) * 1000), 1);
+}
+.clone-word {
+  opacity: clamp(0, calc((var(--sequence) - var(--i) * .017 - .01) * 1000), 1);
+}
+
+.sprite { animation: multiply 3.5s steps(5, end) infinite; }
+@keyframes multiply { to { background-position: 125% 0; } }
+
+@media (hover: hover) {
+  .circle:hover { opacity: 0; }
+}
+.circle:active { opacity: 0; }
+
+@supports (animation-timeline: view()) {
+  .outline--lower {
+    animation-delay: 0s;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 75%;
+  }
+}
+
+@supports (timeline-trigger: --visible view() entry 10% exit 100% / cover) and (animation-trigger: --visible play-once) {
+  .poster { trigger-scope: all; }
+  .window-stack {
+    timeline-trigger: --windows view() entry 10% exit 100% / cover;
+    animation-trigger: --windows play pause;
+  }
+  .outline--lower {
+    trigger-scope: --rectangle;
+    timeline-trigger: --rectangle view() entry 0% exit 100% / cover;
+    animation: clarify .8s ease-out both;
+    animation-trigger: --rectangle play-once;
+  }
+  .loading-sequence .ducks {
+    timeline-trigger: --loading-sequence view() entry 58% exit 100% / cover;
+  }
+  .poster--mobile .loading-sequence .ducks {
+    timeline-trigger: --loading-sequence view() entry 45% exit 100% / cover;
+  }
+  .duck, .loader-dot, .loading, .done {
+    animation-trigger: --loading-sequence play-once;
+  }
+  .identity {
+    timeline-trigger: --identity view() entry 5% exit 100% / cover;
+  }
+  .identity-line, .large-errors .track {
+    animation-trigger: --identity play pause;
+  }
+  .squares {
+    timeline-trigger: --squares view() entry 10% exit 100% / cover;
+    animation-trigger: --squares play pause;
+  }
+  .clone {
+    timeline-trigger: --clone view() entry 10% exit 100% / cover;
+    animation-trigger: --clone play pause;
+  }
+  .sprite {
+    timeline-trigger: --sprite view() entry 10% exit 100% / cover;
+    animation-trigger: --sprite play pause;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+  .window, .square, .clone-word { opacity: 1; }
+  .track span:not(:first-child) { display: none; }
+}

@@ -1,0 +1,24 @@
+@media (max-width: 600px) {
+  .poster--desktop { display: none; }
+  .poster--mobile {
+    display: block;
+    --u: calc(100cqw / 390);
+    --line: calc(1.002 * var(--u));
+  }
+  .window { border-width: calc(.612 * var(--u)); }
+  .window-bar {
+    inset: calc(-.612 * var(--u)) calc(-.612 * var(--u)) auto;
+    height: calc(26 * var(--u));
+    border-width: calc(1.224 * var(--u));
+  }
+  .window-icons { height: calc(9.21 * var(--u)); margin: calc(5.69 * var(--u)) 0 0 calc(10.29 * var(--u)); }
+  .ticker { border-width: calc(1.583 * var(--u)); }
+  .ticker .copy { top: calc((var(--y) - 1.583) * var(--u)); }
+  .loader-box { border-width: calc(1.863 * var(--u)); }
+  .loader-track { border-width: calc(.621 * var(--u)); border-radius: calc(3.986 * var(--u)); }
+  .large-errors { border-width: calc(2.056 * var(--u)); }
+  .large-errors .copy { margin: calc(-2.056 * var(--u)); }
+  .squares .object { margin-top: calc(-1.002 * var(--u)); }
+  .footer { border-width: calc(.601 * var(--u)); }
+  .footer .copy { margin: calc(-.601 * var(--u)); }
+}
